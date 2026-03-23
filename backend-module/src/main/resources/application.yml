@@ -1,0 +1,10 @@
+server:
+  port: 8081
+
+integration:
+  ejb:
+    base-url: http://localhost:8080/ejb-module/api
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

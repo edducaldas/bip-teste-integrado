@@ -1,0 +1,120 @@
+<div class="container">
+  <header class="header">
+    <div>
+      <h1>Gestão de Benefícios</h1>
+      <p>Frontend Angular consumindo a API Spring Boot integrada ao módulo EJB.</p>
+    </div>
+  </header>
+
+  <div *ngIf="mensagem" class="alert sucesso">
+    {{ mensagem }}
+  </div>
+
+  <div *ngIf="erro" class="alert erro">
+    {{ erro }}
+  </div>
+
+  <section class="card">
+    <h2>{{ editandoId ? 'Editar benefício' : 'Novo benefício' }}</h2>
+
+    <form [formGroup]="beneficioForm" (ngSubmit)="salvar()" class="form-grid">
+      <div>
+        <label for="nome">Nome</label>
+        <input id="nome" type="text" formControlName="nome" />
+      </div>
+
+      <div>
+        <label for="descricao">Descrição</label>
+        <input id="descricao" type="text" formControlName="descricao" />
+      </div>
+
+      <div>
+        <label for="valor">Valor</label>
+        <input id="valor" type="number" step="0.01" formControlName="valor" />
+      </div>
+
+      <div>
+        <label for="ativo">Ativo</label>
+        <select id="ativo" formControlName="ativo">
+          <option [ngValue]="true">Sim</option>
+          <option [ngValue]="false">Não</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button type="submit">{{ editandoId ? 'Atualizar' : 'Salvar' }}</button>
+        <button type="button" class="secondary" (click)="cancelarEdicao()">Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Transferência</h2>
+
+    <form [formGroup]="transferenciaForm" (ngSubmit)="transferir()" class="form-grid">
+      <div>
+        <label for="fromId">Origem</label>
+        <select id="fromId" formControlName="fromId">
+          <option [ngValue]="0">Selecione</option>
+          <option *ngFor="let beneficio of beneficios" [ngValue]="beneficio.id">
+            {{ beneficio.id }} - {{ beneficio.nome }}
+          </option>
+        </select>
+      </div>
+
+      <div>
+        <label for="toId">Destino</label>
+        <select id="toId" formControlName="toId">
+          <option [ngValue]="0">Selecione</option>
+          <option *ngFor="let beneficio of beneficios" [ngValue]="beneficio.id">
+            {{ beneficio.id }} - {{ beneficio.nome }}
+          </option>
+        </select>
+      </div>
+
+      <div>
+        <label for="amount">Valor</label>
+        <input id="amount" type="number" step="0.01" formControlName="amount" />
+      </div>
+
+      <div class="actions">
+        <button type="submit">Transferir</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Lista de benefícios</h2>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th>Valor</th>
+            <th>Ativo</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let beneficio of beneficios">
+            <td>{{ beneficio.id }}</td>
+            <td>{{ beneficio.nome }}</td>
+            <td>{{ beneficio.descricao || '-' }}</td>
+            <td>R$ {{ beneficio.valor | number:'1.2-2' }}</td>
+            <td>{{ beneficio.ativo ? 'Sim' : 'Não' }}</td>
+            <td class="acoes">
+              <button type="button" (click)="editar(beneficio)">Editar</button>
+              <button type="button" class="danger" (click)="excluir(beneficio.id)">Excluir</button>
+            </td>
+          </tr>
+          <tr *ngIf="beneficios.length === 0">
+            <td colspan="6" class="vazio">Nenhum benefício encontrado.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
